@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en" data-lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Whats On Greece — Guest Experience</title>
+  <meta name="description" content="Discover and request boat trips, rentals, activities, restaurants, and things to do during your villa stay in Lefkada." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="page">
+  <!-- =========================
+       Header (logo only)
+  ========================== -->
+  <header class="header">
+    <div class="container header__inner">
+      <div class="brand">
+        <img id="brandLogo" src="logo.svg" alt="Whats On Greece" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'brand__logo-fallback',textContent:'W'}))"/>
+        <div class="brand__copy">
+          <span class="brand__title">Whats On Greece</span>
+          <span class="brand__subtitle">Guest Experience</span>
+        </div>
+      </div>
+      <div class="header__spacer" aria-hidden="true"></div>
+    </div>
+  </header>
+
+  <!-- =========================
+       Hero / Intro
+  ========================== -->
+  <section class="intro" id="discover">
+    <div class="container intro__inner">
+      <h1 class="intro__title">Plan unforgettable moments during your stay.</h1>
+      <p class="intro__lead">Boat trips, boat rentals, car rentals, activities, restaurants & things to do, made especially for our villa guests in Lefkada.</p>
+
+      <!-- Category tiles -->
+      <div class="category-tiles" id="categoryTiles"></div>
+    </div>
+  </section>
+
+  <!-- =========================
+       My List (Cart)
+  ========================== -->
+  <section class="cart" id="mylist">
+    <div class="container">
+      <h2 class="cart__title">My List</h2>
+      <div class="table-wrap">
+        <table class="table" id="cartTable" aria-describedby="cartTotal">
+          <thead>
+            <tr>
+              <th>Experience</th>
+              <th class="hide-sm">Date</th>
+              <th class="hide-sm">Guests</th>
+              <th>Price</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody id="cartBody"></tbody>
+        </table>
+      </div>
+      <div class="cart__total" id="cartTotal">€0</div>
+      <div class="cart__actions">
+        <button class="btn" id="sendEmailBtn">Send via Email</button>
+        <button class="btn btn--whatsapp" id="sendWhatsAppBtn">Send via WhatsApp</button>
+      </div>
+      <p class="notice notice--hint">We'll gather your details on the next step before sending.</p>
+    </div>
+  </section>
+
+  <!-- =========================
+       Request Modal
+  ========================== -->
+  <dialog id="requestModal" class="modal modal--request">
+    <form id="requestForm" method="dialog" class="modal__box" aria-labelledby="modalTitle">
+      <header class="modal__head">
+        <h3 id="modalTitle">Request to Book</h3>
+        <button type="button" class="icon-btn" data-close aria-label="Close">✕</button>
+      </header>
+      <div class="modal__body">
+        <div class="grid grid--2">
+          <label class="form__field"><span>Villa name</span><input name="villa" type="text" required /></label>
+          <label class="form__field"><span>Location (island/area)</span><input name="location" type="text" value="Lefkada" readonly /></label>
+          <label class="form__field"><span>Your name</span><input name="name" type="text" required /></label>
+          <label class="form__field"><span>Email</span><input name="email" type="email" required /></label>
+          <label class="form__field"><span>Phone / WhatsApp</span><div class="input-row"><input id="countryCode" class="input--cc" type="text" value="+30" aria-label="Country code" /><input id="phoneNumber" name="phone" type="tel" placeholder="6XXXXXXXXX" aria-label="Phone number" /></div></label>
+          <label class="form__field form__field--span2"><span>Notes (dietary needs, times, pickup, etc.)</span><textarea name="notes" rows="3"></textarea></label>
+        </div>
+        <details class="details">
+          <summary>View items in this request</summary>
+          <div id="requestItems" class="details__content"></div>
+        </details>
+      </div>
+      <footer class="modal__foot">
+        <button type="submit" class="btn">Send request</button>
+        <button type="button" class="btn btn--ghost" data-close>Cancel</button>
+</footer>
+    </form>
+  </dialog>
+
+  <!-- =========================
+       Category Modal
+  ========================== -->
+  <dialog id="categoryModal" class="modal modal--category">
+    <div class="modal__box">
+      <header class="modal__head">
+        <h3 id="categoryTitle">Category</h3>
+        <button type="button" class="icon-btn" data-close-category aria-label="Close">✕</button>
+      </header>
+      <div class="modal__body">
+        <div id="categoryGrid" class="category-grid"></div>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn btn--ghost" data-close-category>Close</button>
+</footer>
+    </div>
+  </dialog>
+
+  <!-- =========================
+       Details Modal
+  ========================== -->
+  <dialog id="detailsModal" class="modal modal--details">
+    <div class="modal__box">
+      <header class="modal__head">
+        <h3 id="detailsTitle">Experience</h3>
+        <button type="button" class="icon-btn" data-close-details aria-label="Close">✕</button>
+      </header>
+      <div class="modal__body">
+        <div class="media">
+          <img id="detailsImage" class="media__image" alt="Gallery image" />
+        </div>
+        <p id="detailsMeta" class="meta"></p>
+        <p id="detailsNotes" class="body"></p>
+        <div class="grid grid--2">
+          <label class="form__field"><span>Preferred date</span><input id="detailsDate" type="date" required /></label>
+          <label class="form__field"><span>Guests</span><input id="detailsGuests" type="number" min="1" value="2" required /></label>
+        </div>
+
+        <!-- Extra fields for Car Rentals -->
+        <div class="grid grid--2" id="carExtras" style="display:none">
+          <label class="form__field"><span>Days</span><input id="detailsDays" type="number" min="1" value="1" /></label>
+          <label class="form__field"><span>Number of luggage</span><input id="detailsLuggage" type="number" min="0" value="2" /></label>
+        </div>
+        <div class="price-line"><span>Price:</span><strong id="detailsPrice">€0</strong></div>
+      </div>
+      <footer class="modal__foot">
+        <button type="button" class="btn" id="addToListBtn">Add to list</button>
+        <button type="button" class="btn btn--ghost" data-close-details>Cancel</button>
+</footer>
+    </div>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- =========================
+       Footer
+  ========================== -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <p>&copy; <span id="year"></span> Whats On Greece — Villas & Concierge</p>
+      
+    </div>
+</footer>
+
+  <script src="scripts.js" defer></script>
+</body>
+</html>
