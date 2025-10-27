@@ -301,3 +301,22 @@ input, select, textarea { border: 1px solid var(--color-line); border-radius: va
   content:""; position:absolute; inset:0;
   background: linear-gradient(180deg, rgba(0,0,0,0) 40%, rgba(0,0,0,.45));
 }
+
+/* --- Fix: prevent text overlaying the image in modals on mobile --- */
+@media (max-width: 760px){
+  .modal__body { 
+    overflow: auto;
+  }
+  .media { 
+    position: relative; 
+    margin-bottom: var(--space-2);
+  }
+  .media__image{
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 52vh;
+    object-fit: cover;
+    aspect-ratio: auto;
+  }
+}
