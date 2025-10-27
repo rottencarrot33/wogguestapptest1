@@ -292,9 +292,8 @@ const payload = {
   const bodyText = `Whats On Greece — Request\n\nVilla: ${payload.villa}\nLocation: ${payload.location}\nGuest: ${payload.name}\nEmail: ${payload.email}\nPhone: ${payload.phone || "-"}\nNotes: ${payload.notes || "-"}\n\nItems:\n${itemsText}\n\nTotal: ${total}\n`;
 
   if (method === "whatsapp"){
-    let phone = WHATSAPP_BY_ISLAND["lefkada"] || "";
-const waUser = [cc, pn].filter(Boolean).join("");
-if (waUser) { phone = waUser; }
+    const islandKey = (payload.location || "lefkada").toLowerCase();
+const phone = WHATSAPP_BY_ISLAND[islandKey] || WHATSAPP_BY_ISLAND["lefkada"] || "";
     const waText = encodeURIComponent(bodyText);
     window.open(`https://wa.me/${phone.replace(/\D/g,'')}?text=${waText}`, "_blank");
   } else {
@@ -318,4 +317,4 @@ function showToast(msg){
 
 // Boot
 document.getElementById("year").textContent = new Date().getFullYear();
-document.getElementById("conciergeEmail").href = `mailto:${CONCIERGE_EMAIL}`;
+const _ce = document.getElementById("conciergeEmail"); if (_ce) { _ce.href = `mailto:${CONCIERGE_EMAIL}`; }
